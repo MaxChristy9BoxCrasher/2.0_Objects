@@ -117,7 +117,7 @@ public class BasicGameApp implements Runnable {
 		}
 
 	public void crashing() {
-		if (astro.hitBox.intersects(astro2.hitBox)) {
+		if (astro.hitBox.intersects(astro2.hitBox) && astro.crashing==false) {
 			System.out.println("crash");
 			astro.dx = -astro.dx;
 			astro2.dx = -astro2.dx;

@@ -28,7 +28,7 @@ public class Asteroids {
     public Asteroids(int pXpos, int pYpos) {
         xpos = pXpos;
         ypos = pYpos;
-        dx = 0;
+        dx = 2;
         dy = 5;
         width = 220;
         height = 140;
@@ -40,13 +40,25 @@ public class Asteroids {
 
     //The move method.  Everytime this is run (or "called") the hero's x position and y position change by dx and dy
     public void move() {
+        wrap();
         xpos = xpos + dx;
         ypos = ypos + dy;
         System.out.println(xpos);
         hitBox = new Rectangle(xpos, ypos, width, height);
     }
+//todo: make a method called rap
 
-
+    public void wrap() {
+        System.out.println();
+        if (ypos >= 700) {
+            ypos = 4;
+        }
+        if (xpos >=1200){
+            xpos=4;
+        }
     }
+}
+
+
 
 
